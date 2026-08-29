@@ -16,3 +16,5 @@ analytical_solution
 oculus_reader
 oculus_reader/oculus_reader
 **/__pycache__/
+src/piper_teleop/log/
+scripts/__pycache__/

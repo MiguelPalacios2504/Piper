@@ -1,0 +1,17 @@
+source ~/Documents/GIthub/lerobot_ws/install/setup.bash
+source ~/Documents/GIthub/lerobot_ws/install/lerobot_teleoperation/share/lerobot_teleoperation/scripts/teleop_ros_env.bash
+
+
+
+source ~/piper_ros/install/setup.bash
+bash ~/piper_ros/can_activate.sh can0 1000000
+ros2 launch piper start_single_piper.launch.py \
+  can_port:=can0 auto_enable:=true gripper_exist:=true gripper_val_mutiple:=2
+
+
+
+ros2 launch lerobot_teleoperation lerobot_piper_teleop.launch.py leader_uart_port:=/dev/ttyACM0
+
+cd ~/piper_ros
+./scripts/realsense_d405_stream.sh
+

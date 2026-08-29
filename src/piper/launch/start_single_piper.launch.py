@@ -48,7 +48,8 @@ def generate_launch_description():
             'gripper_exist': LaunchConfiguration('gripper_exist'),
         }],
         remappings=[
-            ('joint_ctrl_single', '/joint_states'),
+            ('joint_ctrl_single', '/piper/joint_commands'),
+            ('joint_states_single', '/piper/joint_states'),
         ]
     )
 
